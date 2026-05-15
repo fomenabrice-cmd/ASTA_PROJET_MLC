@@ -1,0 +1,1689 @@
+{
+  "common": {
+    "app_name": "ASTA TRAINING ACADEMY",
+    "app_name_parts": {
+      "asta": "ASTA",
+      "academy": "Academy",
+      "archisoft": "ArchiSoft",
+      "training_academy": "Training Academy"
+    },
+    "categories": {
+      "architecture": "Architecture",
+      "design": "Design",
+      "it": "Informatique",
+      "management": "Gestion",
+      "engineering": "Ingénierie",
+      "technology": "Technologie",
+      "environment": "Environnement",
+      "industry": "Industrie",
+      "marketing": "Marketing",
+      "finance": "Finance"
+    },
+    "logout": "Déconnexion",
+    "search": "Rechercher...",
+    "notifications": "Notifications",
+    "clear_all": "Tout effacer",
+    "refresh": "Actualiser les données",
+    "loading": "Chargement...",
+    "notification_history": "Historique des notifications",
+    "notification_hint": "Cliquez sur une notification pour ouvrir directement la page liée.",
+    "close": "Fermer",
+    "see_all_history": "Voir tout l'historique",
+    "no_notifications": "Aucune notification",
+    "loading_notifications": "Chargement des notifications...",
+    "roles": {
+      "superadmin": "Superadmin",
+      "admin": "Admin",
+      "secretary": "Secrétaire",
+      "trainer": "Formateur",
+      "personnel": "Personnel",
+      "intern": "Stagiaire",
+      "student": "Élève",
+      "student_alt_1": "Élève",
+      "student_alt_2": "Étudiant",
+      "worker": "Travailleur",
+      "other": "Autre"
+    },
+    "connectivity": {
+      "online": "Connecté (Synchronisé)",
+      "weak": "Connexion faible (lente)",
+      "offline": "Pas de connexion (critique)"
+    },
+    "status": {
+      "scheduled": "Planifié",
+      "completed": "Terminé",
+      "cancelled": "Annulé",
+      "absent_trainer": "Formateur absent",
+      "ongoing": "En cours",
+      "upcoming": "À venir",
+      "present": "Présent",
+      "absent": "Absent",
+      "late": "En retard",
+      "excused": "Excusé",
+      "online": "En ligne",
+      "offline": "Hors ligne"
+    },
+    "actions": {
+      "save": "Enregistrer",
+      "saving": "Enregistrement...",
+      "cancel": "Annuler",
+      "add": "Ajouter",
+      "back": "Retour",
+      "close": "Fermer",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "confirm": "Confirmer",
+      "export": "Exporter",
+      "print": "Imprimer",
+      "student_card": "Carte élève"
+    },
+    "labels": {
+      "formation": "Formation",
+      "session": "Session",
+      "status": "Statut",
+      "date": "Date",
+      "registration": "Inscription"
+    },
+    "days": {
+      "monday": "Lundi",
+      "tuesday": "Mardi",
+      "wednesday": "Mercredi",
+      "thursday": "Jeudi",
+      "friday": "Vendredi",
+      "saturday": "Samedi",
+      "sunday": "Dimanche"
+    },
+    "confirm_title": "Confirmer l'action",
+    "ok": "D'accord",
+    "day_plural": "Jours",
+    "hour_plural": "Heures",
+    "minute_plural": "Minutes"
+  },
+  "attendance": {
+    "header": {
+      "title": "Suivi Présence & Sync Pédagogique",
+      "subtitle": "Toutes les données sont chargées depuis Supabase."
+    },
+    "tabs": {
+      "calendar": "Calendrier",
+      "secretary": "Secrétaire",
+      "trainer": "Formateur",
+      "student": "Élève"
+    },
+    "sessions": {
+      "title": "Sessions actives",
+      "pack_label": "Pack :"
+    },
+    "calendar": {
+      "title": "Calendrier des cours",
+      "generate_btn": "Générer la planification",
+      "generating": "Génération...",
+      "today": "Aujourd'hui",
+      "view_attendance": "Voir présences",
+      "no_courses": "Aucun cours n'est encore planifié pour cette session. Utilisez le bouton ci-dessus pour générer automatiquement le calendrier."
+    },
+    "staff": {
+      "title": "Pointage personnel",
+      "course_from": "Cours du {{date}}",
+      "table": {
+        "staff": "Formateur / staff",
+        "status": "Statut",
+        "arrival": "Arrivée",
+        "departure": "Départ",
+        "observations": "Observations",
+        "action": "Action"
+      },
+      "placeholders": {
+        "note": "Note..."
+      }
+    },
+    "students": {
+      "title": "Présence élèves",
+      "course_state": "État du cours :",
+      "select_course": "Sélectionner un cours",
+      "no_courses_yet": "Aucun cours planifié.",
+      "go_to_calendar": "Aller au calendrier",
+      "list_title": "Liste des élèves inscrits",
+      "summary": "{{present}} présents / {{total}}",
+      "status_blocked": "Bloqué",
+      "no_students": "Aucun élève dans cette session pour le moment."
+    },
+    "trainer_space": {
+      "badge": "Espace Formateur",
+      "session_label": "Session : {{name}}",
+      "title": "Enregistrement des cours : {{training}}",
+      "description": "Sélectionnez les chapitres dispensés, la date, et soumettez pour validation. La progression des élèves Presents sera mise à jour après validation par la secrétaire.",
+      "program_title": "Programme du Pack",
+      "chapters_selected": "{{count}} chapitres sélectionnés",
+      "uncheck_all": "Tout décocher",
+      "no_program": "Aucun logiciel ou chapitre configuré pour ce pack."
+    },
+    "validation": {
+      "title": "Cours en attente de validation",
+      "submitted_by": "Soumis par {{name}}",
+      "course_date": "Date du cours : {{date}}",
+      "chapters_dispensed": "Chapitres dispensés :",
+      "btn_reject": "Rejeter",
+      "btn_validate": "Valider & Synchroniser"
+    },
+    "loading_sync": "Chargement du suivi...",
+    "no_recent_log": "Aucun log recent.",
+    "no_course_today": "Aucun cours aujourd'hui."
+  },
+  "dashboard": {
+    "hero_subtitle": "Formez-vous aujourd'hui, bâtissez le monde de demain.",
+    "stats": {
+      "prereg": "Pré-inscriptions",
+      "prereg_weekly": "{{count}} / sem.",
+      "prereg_pending": "{{count}} en attente",
+      "active_students": "Élèves actifs",
+      "revenue": "Revenus encaissés",
+      "staff": "Personnel",
+      "sessions": "Sessions ouvertes"
+    },
+    "charts": {
+      "finance_title": "Performance financière (6 derniers mois)",
+      "trainings_title": "Formations les plus suivies",
+      "loading": "Initialisation du graphique...",
+      "students_count": "{{count}} élèves inscrits",
+      "no_enrollments": "Aucune inscription pour le moment."
+    }
+  },
+  "navigation": {
+    "dashboard": "Tableau de bord",
+    "preregistration": "Pré-inscriptions",
+    "users": "Utilisateurs",
+    "sessions": "Sessions",
+    "attendance": "Présences",
+    "registration": "Validations",
+    "ratings": "Notes",
+    "pedagogy": "Pédagogie",
+    "internships": "Stages",
+    "defenses": "Soutenances",
+    "manage_courses": "Gestion Cours",
+    "shop_orders": "Commandes",
+    "messaging": "Messages",
+    "purchase": "Achat Cours",
+    "finance": "Finance",
+    "myprofile": "Mon Profil",
+    "settings": "Paramètres"
+  },
+  "architecture": {
+    "site_plan": "Plan de masse",
+    "cross_section": "Coupe transversale",
+    "photorealistic_rendering": "Rendu photoréaliste",
+    "enrollment": "Inscription",
+    "on_site_training": "Formation en présentiel"
+  },
+  "courses": {
+    "title": "Achat de Cours en Ligne",
+    "subtitle": "Développez vos compétences avec nos formations expertes.",
+    "filter_all": "Tous",
+    "loading": "Chargement des cours...",
+    "no_courses": "Aucun cours disponible pour ce filtre.",
+    "category_training": "Formation",
+    "all_levels": "Tous niveaux",
+    "standard_level": "Standard",
+    "description_unavailable": "Description indisponible pour le moment.",
+    "unique_price": "Prix unique",
+    "added": "Ajouté",
+    "buy": "Acheter",
+    "cart_title": "Votre panier",
+    "cart_items_selected": "{{count}} formation(s) sélectionnée(s)",
+    "cart_empty": "Votre panier est vide",
+    "cart_empty_hint": "Ajoutez des cours pour démarrer.",
+    "remove": "Supprimer",
+    "subtotal": "Sous-total",
+    "total": "Total",
+    "pay_now": "Payer maintenant",
+    "payment_success": "Paiement réussi",
+    "secure_payment": "Paiement sécurisé SSL 256-bit"
+  },
+  "users": {
+    "title": "Gestion des Utilisateurs",
+    "subtitle": "Données chargées depuis Supabase (sans données temporaires).",
+    "add_user": "Ajouter un utilisateur",
+    "search_placeholder": "Rechercher un nom, email...",
+    "loading": "Chargement des utilisateurs...",
+    "no_users": "Aucun utilisateur trouvé.",
+    "partial_error": "Certaines données n'ont pas pu être chargées : {{errors}}",
+    "filters": {
+      "label": "Filtrer",
+      "active_filters": "Filtres actifs",
+      "status_account": "Statut Compte",
+      "status_payment": "Statut Paiement",
+      "all": "Tous",
+      "active": "Actif",
+      "inactive": "Inactif",
+      "paid": "Payé",
+      "partial": "Partiel",
+      "unpaid": "Impayé",
+      "all_payments": "Tous les paiements"
+    },
+    "tabs": {
+      "all": "Tous",
+      "staff": "Personnel",
+      "students": "Élèves"
+    },
+    "table": {
+      "user": "Utilisateur",
+      "role": "Rôle",
+      "status": "Statut",
+      "payment": "Paiement",
+      "join_date": "Date d'inscription",
+      "actions": "Actions",
+      "unknown": "Utilisateur",
+      "formation_default": "Formation",
+      "never": "Jamais"
+    },
+    "roles": {
+      "admin": "Administrateur",
+      "secretary": "Secrétaire",
+      "personnel": "Personnel",
+      "intern": "Stagiaire",
+      "student": "Élève",
+      "superadmin": "Superadmin",
+      "trainer": "Formateur"
+    },
+    "modals": {
+      "create": {
+        "title": "Ajouter un utilisateur",
+        "full_name": "Nom complet",
+        "email": "Email",
+        "phone": "Téléphone",
+        "role": "Rôle",
+        "session": "Session",
+        "session_placeholder": "Sélectionner une session",
+        "formation": "Formation / Spécialité",
+        "cancel": "Annuler",
+        "submit": "Ajouter l'utilisateur",
+        "submitting": "Création...",
+        "errors": {
+          "session_required": "Sélectionnez d'abord une session pour l'élève.",
+          "invalid_session": "Session invalide ou indisponible.",
+          "no_training": "Pack de formation introuvable pour cette session.",
+          "email_required": "Email obligatoire pour créer un compte administrateur ou secrétaire.",
+          "generic": "Erreur lors de la création utilisateur."
+        }
+      },
+      "edit": {
+        "title": "Modifier le profil",
+        "full_name": "Nom complet",
+        "email": "Email",
+        "phone": "Téléphone",
+        "role": "Rôle",
+        "formation": "Formation / Spécialité",
+        "status": "Statut",
+        "new_password": "Nouveau mot de passe (optionnel)",
+        "confirm_password": "Confirmer le mot de passe",
+        "cancel": "Annuler",
+        "submit": "Enregistrer les modifications",
+        "submitting": "Enregistrement...",
+        "error": "Impossible de modifier ce profil utilisateur."
+      },
+      "success": {
+        "student": {
+          "title": "Élève créé avec succès",
+          "message": "L'élève a été inscrit automatiquement dans la session. Matricule, carte et suivi pédagogique sont initialisés.",
+          "generate_pass": "Générer son mot de passe de connexion",
+          "generating": "Génération..."
+        },
+        "generic": {
+          "title": "Compte créé avec succès",
+          "admin_message": "Le compte administrateur est créé et synchronisé.",
+          "secretary_message": "Le compte secrétaire est créé et synchronisé."
+        },
+        "close": "Fermer"
+      }
+    },
+    "provisioning": {
+      "staff_success": "Compte de connexion personnel généré avec succès.",
+      "privileged_success": "Compte de connexion privilégié régénéré avec succès.",
+      "student_success": "Compte de connexion élève généré avec succès.",
+      "activate_success": "Compte activé avec succès. Identifiants générés.",
+      "error_manage": "Seuls les administrateurs et secrétaires peuvent activer les comptes.",
+      "error_not_activatable": "Ce profil n'est pas encore activable.",
+      "error_generic": "Erreur lors de la génération du compte.",
+      "error_student_activate": "Impossible d'activer le compte élève."
+    },
+    "profile": {
+      "back": "Retour à la liste",
+      "edit": "Modifier le profil",
+      "no_formation": "Aucune formation",
+      "no_phone": "Aucun numéro",
+      "no_email": "Aucun email",
+      "joined_on": "Inscrit le {{date}}",
+      "pedagogy_progress": "Suivi Pédagogique",
+      "objectives": "Objectifs de formation",
+      "no_objectives": "Aucun objectif défini.",
+      "grades": "Notes & Évaluations",
+      "no_grades": "Aucune note enregistrée.",
+      "credentials": {
+        "title": "Identifiants",
+        "email_label": "Email de connexion",
+        "temp_password_label": "Mot de passe temporaire",
+        "temp_password_not_generated": "Non généré",
+        "no_password_yet": "Aucun mot de passe généré",
+        "generated_on": "Généré le {{date}}",
+        "activating": "Activation...",
+        "activate": "Activer le compte",
+        "regenerate": "Régénérer les identifiants",
+        "send_whatsapp": "Envoyer via WhatsApp",
+        "send_whatsapp_short": "WhatsApp",
+        "send_sms": "Envoyer par SMS",
+        "send_sms_short": "SMS",
+        "telegram": "Telegram",
+        "print": "Imprimer la fiche",
+        "send_notice": "Envoyer la convocation",
+        "admin_only": "Activation réservée aux administrateurs"
+      },
+      "finance_status": "Statut Financier",
+      "finance": {
+        "total_amount": "Montant total formation",
+        "paid_amount": "Montant déjà réglé",
+        "remaining_amount": "Reste à payer",
+        "payment_status": "État des paiements",
+        "registered_payments": "Historique des règlements",
+        "no_payments": "Aucun paiement enregistré."
+      },
+      "hr_file": "Dossier Ressources Humaines",
+      "entry_date": "Date d'entrée en fonction",
+      "real_view": "Aperçu des données réelles",
+      "associated_formation": "Formation associée",
+      "none": "Aucune",
+      "welcome_message": "Bonjour {{name}}, vos identifiants ASTA sont : Email: {{email}}, Mot de passe: {{password}}",
+      "staff_welcome_message": "Bonjour {{name}} ({{role}}), vos identifiants ASTA sont : Email: {{email}}, Mot de passe: {{password}}"
+    }
+  },
+  "preregistration": {
+    "title": "Pré-inscription",
+    "subtitle": "Suivi des demandes entrantes, traitement et création automatique d'élèves.",
+    "pending_count": "Demandes en attente",
+    "tabs": {
+      "pending": "En attente ({{count}})",
+      "history": "Historique ({{count}})"
+    },
+    "filters": {
+      "search_placeholder": "Nom, téléphone ou email...",
+      "status_all": "Tous les statuts",
+      "accepted": "Acceptées",
+      "rejected": "Rejetées",
+      "sessions_all": "Toutes les sessions",
+      "programs_all": "Toutes les formations"
+    },
+    "table": {
+      "candidate": "Candidat",
+      "formation": "Formation",
+      "session": "Session",
+      "dates": "Dates",
+      "status": "Statut",
+      "actions": "Actions",
+      "submitted": "Soumise",
+      "processed": "Traitée",
+      "loading": "Chargement des demandes...",
+      "no_applications": "Aucune pré-inscription pour ce filtre.",
+      "view": "Voir"
+    },
+    "modals": {
+      "details": {
+        "contact": "Contact",
+        "session": "Session",
+        "schedule": "Horaires préférés",
+        "not_filled": "Non renseigné",
+        "submitted_at": "Pré-inscription",
+        "status": "Statut",
+        "processed_by": "Traité par",
+        "processed_at": "Traitement",
+        "not_processed": "Non traité",
+        "waiting": "En attente",
+        "software_declared": "Logiciels déclarés",
+        "no_software": "Aucun logiciel précisé",
+        "audit_title": "Audit de traitement",
+        "audit_action": "Action",
+        "action_accept": "Acceptation",
+        "action_reject": "Rejet",
+        "student_linked": "Élève créé",
+        "none": "Aucun",
+        "rejection_reason": "Motif de rejet",
+        "confirm_reject": "Confirmer le rejet",
+        "reason_placeholder": "Motif de rejet (optionnel)",
+        "close": "Fermer",
+        "reject_btn": "Rejeter",
+        "accept_btn": "Accepter",
+        "processing": "Traitement..."
+      }
+    },
+    "statuses": {
+      "pending": "En attente",
+      "accepted": "Acceptée",
+      "rejected": "Rejetée"
+    },
+    "errors": {
+      "load_failed": "Impossible de charger les demandes.",
+      "accept_failed": "Impossible d'accepter cette pré-inscription.",
+      "reject_failed": "Impossible de rejeter cette pré-inscription."
+    }
+  },
+  "pedagogy": {
+    "title": "Gestion Pédagogique",
+    "subtitle": "Configurez vos packs de formation et suivez l'avancement des programmes.",
+    "tabs": {
+      "packs": "Packs de Formation",
+      "library": "Bibliothèque Logiciels"
+    },
+    "loading": "Chargement des données pédagogiques...",
+    "packs_panel": {
+      "title": "Vos Packs",
+      "software_count": "{{count}} logiciels",
+      "details_tab": "Détails du pack",
+      "history_tab": "Historique",
+      "software_in_pack": "Logiciels inclus dans ce pack",
+      "included": "Inclus",
+      "add": "Ajouter",
+      "edit_info": "Pour modifier les logiciels de ce pack, cliquez sur Editer le Pack.",
+      "no_packs": "Aucun pack disponible pour le moment.",
+      "stats": {
+        "soft_count": "Nombre de logiciels",
+        "duration": "Durée",
+        "reg_fee": "Prix inscription",
+        "tuition_fee": "Prix formation"
+      },
+      "history_table": {
+        "session": "Session",
+        "creation": "Création",
+        "start": "Début",
+        "end": "Fin",
+        "capacity": "Capacité",
+        "no_sessions": "Aucune session créée pour ce pack pour le moment."
+      }
+    },
+    "library_panel": {
+      "title": "Bibliothèque",
+      "step_count": "{{count}} étapes définies",
+      "steps_label": "{{count}} ÉTAPES",
+      "program_title": "Programme pédagogique",
+      "tracking_title": "Suivi des étapes",
+      "tracking_text": "Les cases à cocher sont disponibles dans le suivi des élèves.",
+      "view_tracking": "Voir le suivi",
+      "no_software": "Aucun logiciel disponible pour le moment."
+    },
+    "modals": {
+      "pack": {
+        "title_new": "Nouveau Pack",
+        "title_edit": "Éditer le Pack",
+        "subtitle_new": "Créez une nouvelle offre de formation.",
+        "subtitle_edit": "Modifiez les informations du pack.",
+        "label_name": "Nom du Pack",
+        "placeholder_name": "ex: Pack Pro : Calcul de Structure",
+        "label_description": "Description du pack",
+        "placeholder_description": "Décrivez clairement le contenu et les objectifs du pack...",
+        "label_duration": "Durée",
+        "placeholder_duration": "ex: 3 mois",
+        "reg_fee_label": "Prix inscription (FCFA)",
+        "tuition_fee_label": "Prix formation (FCFA)",
+        "language_label": "Langue du contenu",
+        "language_fr": "Français",
+        "language_en": "Anglais",
+        "label_software": "Logiciels du Pack",
+        "no_software_available": "Aucun logiciel disponible. Créez un logiciel d'abord.",
+        "software_selected": "Sélectionné",
+        "software_choose": "Choisir",
+        "cancel": "Annuler",
+        "save": "Enregistrer",
+        "create": "Créer le Pack",
+        "confirm_delete": "Voulez-vous vraiment supprimer le pack {{name}} ?"
+      },
+      "software": {
+        "title_new": "Nouveau Logiciel",
+        "title_edit": "Éditer le Logiciel",
+        "subtitle": "Définissez un logiciel et son programme pédagogique.",
+        "label_name": "Nom du Logiciel",
+        "placeholder_name": "ex: Revit 2024",
+        "label_description": "Description",
+        "placeholder_description": "Brève description du logiciel...",
+        "language_label": "Langue du contenu",
+        "label_program": "Programme (étapes)",
+        "step": "Étape",
+        "confirm_delete": "Voulez-vous vraiment supprimer le logiciel {{name}} ?"
+      },
+      "bulk": {
+        "title": "Import rapide du programme",
+        "subtitle": "Collez tous les points numérotés en une seule fois.",
+        "placeholder": "1. Introduction\n2. Notions avancées\n3. Atelier pratique",
+        "format_notice": "Formats acceptés: lignes numérotées (1., 2) contre tirets (-) ou éléments séparés par point-virgule.",
+        "cancel": "Annuler",
+        "load": "Charger le programme"
+      }
+    },
+    "actions": {
+      "edit_pack": "Modifier le Pack",
+      "delete": "Supprimer",
+      "delete_pack_confirm": "Supprimer le pack \"{{name}}\" ?",
+      "delete_soft_confirm": "Supprimer le logiciel \"{{name}}\" ?",
+      "edit_soft": "Éditer le Logiciel",
+      "edit_software": "Modifier le logiciel",
+      "view_tracking": "Voir le Suivi",
+      "add": "Ajouter",
+      "bulk_paste": "Coller en bloc",
+      "add_line": "Ajouter une ligne",
+      "load_program": "Charger le programme",
+      "save_software": "Enregistrer le Logiciel",
+      "create_pack": "Créer le Pack",
+      "save": "Enregistrer",
+      "cancel": "Annuler"
+    },
+    "errors": {
+      "save_pack": "Erreur lors de l'enregistrement du pack.",
+      "save_soft": "Erreur lors de l'enregistrement du logiciel.",
+      "delete_pack": "Erreur lors de la suppression du pack.",
+      "delete_soft": "Erreur lors de la suppression du logiciel.",
+      "update_link": "Erreur lors de la mise à jour de la liaison pack-logiciel.",
+      "pack_save_failed": "Échec de l'enregistrement du pack",
+      "software_save_failed": "Échec de l'enregistrement du logiciel",
+      "pack_delete_failed": "Échec de la suppression du pack",
+      "software_delete_failed": "Échec de la suppression du logiciel"
+    },
+    "sidebar": {
+      "library_title": "Bibliothèque Logiciels",
+      "packs_title": "Packs de formation",
+      "software_count": "logiciel(s)"
+    },
+    "details": {
+      "steps_count": "étapes",
+      "program": "Programme",
+      "steps_label": "étapes",
+      "tracking_title": "Suivi Pédagogique",
+      "tracking_subtitle": "Configurez et suivez l'avancement des élèves sur ce logiciel.",
+      "no_description": "Aucune description fournie.",
+      "no_days": "Planning non défini",
+      "tab_details": "Détails",
+      "tab_history": "Historique",
+      "software_included": "Logiciels Inclus",
+      "software_lock_hint": "Inclus dans le pack",
+      "included": "Inclus",
+      "software_edit_notice": "Les logiciels inclus et leurs étapes sont gérés dans la Bibliothèque Logiciels.",
+      "no_sessions": "Aucune session trouvée pour ce pack.",
+      "no_packs": "Sélectionnez un pack pour voir les détails."
+    },
+    "stats": {
+      "software_count": "Logiciels",
+      "duration": "Durée",
+      "reg_fee": "Inscription",
+      "tuition_fee": "Scolarité"
+    },
+    "table": {
+      "session": "Session",
+      "created_at": "Créée le",
+      "start_date": "Début",
+      "end_date": "Fin",
+      "capacity": "Capacité"
+    }
+  },
+  "defenses": {
+    "title": "Sessions de Soutenances",
+    "subtitle": "Gérez les calendriers de soutenances, les jurys et les résultats des candidats.",
+    "actions": {
+      "create_session": "Nouvelle Session",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "add_day": "Ajouter un jour",
+      "add": "Ajouter",
+      "remove": "Retirer",
+      "select": "Sélectionner...",
+      "none": "Aucun",
+      "cancel": "Annuler",
+      "save": "Enregistrer"
+    },
+    "filters": {
+      "search_placeholder": "Rechercher une session...",
+      "all": "Tout"
+    },
+    "loading": "Chargement...",
+    "status": {
+      "draft": "Brouillon",
+      "planned": "Planifié",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "cancelled": "Annulé",
+      "scheduled": "Planifié",
+      "absent": "Absent",
+      "postponed": "Reporté",
+      "pending": "En attente",
+      "passed": "Réussi",
+      "failed": "Échoué",
+      "ready": "Prêt",
+      "delivered": "Délivré"
+    },
+    "types": {
+      "defense_only": "Soutenance Uniquement",
+      "certificate_only": "Attestation Uniquement",
+      "defense_and_certificate": "Soutenance & Attestation"
+    },
+    "table": {
+      "start_date": "Date début",
+      "end_date": "Date fin",
+      "status": "Statut"
+    },
+    "stats": {
+      "days_count": "jours",
+      "candidates_count": "candidats"
+    },
+    "details": {
+      "no_notes": "Aucune note",
+      "period": "Période",
+      "jurys": "Jurys",
+      "candidates": "Candidats",
+      "days": "Jours",
+      "days_subtitle": "Calendrier des passages par jour",
+      "candidates_label": "candidats",
+      "slots_label": "places restantes",
+      "rank_suffix": "è",
+      "passage": "Passage",
+      "jury": "Jury",
+      "free_time": "Heure non fixée",
+      "attestation": "Attestation",
+      "eligible_candidates": "Candidats éligibles",
+      "eligible_subtitle": "Élèves prêts pour la soutenance",
+      "jury_recap": "Récapitulatif Jury",
+      "jury_subtitle": "Affectations par membre",
+      "assignments": "affectations",
+      "no_session_selected": "Sélectionnez une session pour voir les détails."
+    },
+    "modals": {
+      "session": {
+        "title_new": "Nouvelle Session",
+        "title_edit": "Modifier la Session",
+        "label_name": "Nom de la session",
+        "label_type": "Type",
+        "label_description": "Description"
+      },
+      "day": {
+        "title_new": "Nouveau Jour",
+        "title_edit": "Modifier le Jour",
+        "label_date": "Date",
+        "label_max_candidates": "Max Candidats",
+        "label_notes": "Notes"
+      },
+      "candidate": {
+        "title_new": "Nouveau Candidat",
+        "title_edit": "Modifier le Candidat",
+        "label_candidate": "Candidat",
+        "label_day": "Jour",
+        "label_rank": "Ordre",
+        "label_time": "Heure",
+        "label_president": "Président",
+        "label_member1": "Membre 1",
+        "label_member2": "Membre 2",
+        "label_supervisor": "Encadreur",
+        "label_status": "Statut",
+        "label_result": "Résultat",
+        "label_attestation": "Attestation",
+        "label_delivery_date": "Date de délivrance"
+      }
+    },
+    "errors": {
+      "load_failed": "Échec du chargement des données",
+      "access_denied": "Accès refusé",
+      "session_save_failed": "Échec de l'enregistrement de la session",
+      "day_save_failed": "Échec de l'enregistrement du jour",
+      "candidate_save_failed": "Échec de l'enregistrement du candidat",
+      "delete_failed": "Échec de la suppression"
+    }
+  },
+  "manage_courses": {
+    "title": "Gestion des cours pour la page Achats",
+    "subtitle": "Administrez le catalogue de formations vendables en ligne.",
+    "no_courses": "Aucun cours trouvé.",
+    "actions": {
+      "add_course": "Ajouter un cours",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "create": "Créer le cours",
+      "update": "Mettre à jour"
+    },
+    "filters": {
+      "search_placeholder": "Rechercher un cours...",
+      "visible": "Visible",
+      "hidden": "Masqué",
+      "general": "Général"
+    },
+    "table": {
+      "course": "Cours",
+      "price": "Prix",
+      "category": "Catégorie",
+      "status": "Statut",
+      "visibility": "Visibilité"
+    },
+    "details": {
+      "no_short_desc": "Pas de description"
+    },
+    "modals": {
+      "add_title": "Ajouter un nouveau cours",
+      "edit_title": "Modifier le cours",
+      "label_title": "Titre du cours",
+      "placeholder_title": "Ex: Formation Complète React",
+      "label_slug": "Slug (URL)",
+      "placeholder_slug": "Ex: formation-react-complete",
+      "label_price": "Prix (FCFA)",
+      "label_duration": "Durée",
+      "placeholder_duration": "Ex: 40 heures",
+      "label_level": "Niveau",
+      "placeholder_level": "Ex: Intermédiaire",
+      "label_short_desc": "Description courte",
+      "placeholder_short_desc": "Résumé du cours pour la liste...",
+      "label_full_desc": "Description complète",
+      "placeholder_full_desc": "Détails complets du cours...",
+      "label_thumbnail": "URL de la miniature",
+      "is_active": "Cours actif",
+      "is_visible": "Visible dans la boutique",
+      "placeholder_category": "Ex: Développement Web"
+    },
+    "notifications": {
+      "load_error": "Impossible de charger les cours.",
+      "validation_title": "Validation",
+      "validation_message": "Le titre et un prix valide sont obligatoires.",
+      "success_title": "Succès",
+      "create_success": "Cours créé avec succès.",
+      "update_success": "Cours mis à jour.",
+      "error_title": "Erreur",
+      "save_error": "Impossible d'enregistrer le cours.",
+      "visibility_title": "Visibilité",
+      "visibility_message": "Le cours est maintenant {{status}} dans la boutique.",
+      "visibility_error": "Impossible de changer la visibilité.",
+      "status_title": "Statut",
+      "status_message": "Le cours est maintenant {{status}}.",
+      "status_error": "Impossible de changer le statut."
+    }
+  },
+  "shop_orders": {
+    "title": "Gestion des Commandes",
+    "refresh": "Actualiser",
+    "tabs": {
+      "pending": "En cours (Pending)",
+      "validated": "Validé (Paid)"
+    },
+    "card_titles": {
+      "pending": "Commandes en cours",
+      "validated": "Commandes validées"
+    },
+    "table": {
+      "invoice_id": "ID Facture",
+      "student_id": "Étudiant ID",
+      "total": "Total",
+      "balance": "Balance",
+      "status": "Statut",
+      "no_orders": "Aucune commande trouvée.",
+      "na": "N/A"
+    },
+    "loading": "Chargement..."
+  },
+  "messages": {
+    "title": "Messagerie interne",
+    "tabs": {
+      "global": "Global",
+      "session": "Session",
+      "private": "Privé"
+    },
+    "details": {
+      "unknown_user": "Utilisateur",
+      "no_messages": "Aucun message disponible pour cet onglet."
+    },
+    "actions": {
+      "placeholder": "Votre message...",
+      "type_message": "Écrire un message..."
+    },
+    "errors": {
+      "load_failed": "Impossible de charger les messages.",
+      "send_failed": "Impossible d'envoyer le message.",
+      "error_starting_conversation": "Erreur lors de l'ouverture de la conversation.",
+      "error_sending_message": "Erreur lors de l'envoi du message."
+    },
+    "everyone_in_center": "Tout le monde dans le centre",
+    "search_users": "Rechercher des utilisateurs...",
+    "no_users_found": "Aucun utilisateur trouvé.",
+    "no_messages_yet": "Aucun message pour le moment.",
+    "select_user_to_start": "Sélectionnez un utilisateur pour démarrer une discussion.",
+    "subtitle": "Canaux globaux, discussions privées et groupes de session avec présence en temps réel.",
+    "not_available": "Votre compte n'est associé à aucun centre. La messagerie n'est pas disponible.",
+    "type_message": "Écrire un message...",
+    "error_sending_message": "Erreur lors de l'envoi du message",
+    "session_groups": "Groupes de session",
+    "session_groups_subtitle": "Élèves inscrits et équipe pédagogique",
+    "no_session_available": "Aucune session disponible.",
+    "participants": "Participants",
+    "loading_participants": "Chargement des participants...",
+    "no_participants_connected": "Aucun participant connecté à cette session.",
+    "select_session_to_open": "Choisissez une session pour ouvrir le groupe.",
+    "no_messages_session": "Aucun message pour cette session pour le moment."
+  },
+  "profile": {
+    "title": "Mon Profil",
+    "subtitle": "Informations personnelles, sécurité et suivi pédagogique.",
+    "labels": {
+      "full_name": "Nom complet",
+      "phone": "Téléphone",
+      "email": "Adresse email",
+      "role": "Rôle",
+      "new_password": "Nouveau mot de passe",
+      "confirm_password": "Confirmer"
+    },
+    "sections": {
+      "user_info": "Informations utilisateur",
+      "user_info_subtitle": "Modifiez les informations de votre compte.",
+      "security": "Sécurité",
+      "security_subtitle": "Modifiez votre mot de passe de connexion.",
+      "notes": "Notes personnelles",
+      "notes_subtitle": "Dernières observations et commentaires.",
+      "tracking": "Suivi pédagogique",
+      "tracking_subtitle": "Progression personnelle dans les sessions."
+    },
+    "actions": {
+      "update_password": "Mettre à jour le mot de passe",
+      "updating_password": "Mise à jour..."
+    },
+    "details": {
+      "no_notes": "Aucune note personnelle pour le moment.",
+      "attendance": "Présence",
+      "attendance_stats": "{{present}} présents / {{total}} pointages",
+      "visible_sessions": "Sessions visibles",
+      "active_sessions": "Sessions actives",
+      "tracked_students": "Élèves suivis"
+    },
+    "notifications": {
+      "profile_update_success": "Profil mis à jour avec succès.",
+      "password_update_success": "Mot de passe modifié avec succès."
+    },
+    "errors": {
+      "profile_update_failed": "Erreur lors de la mise à jour du profil.",
+      "password_too_short": "Le nouveau mot de passe doit contenir au moins 8 caractères.",
+      "password_mismatch": "La confirmation du mot de passe ne correspond pas.",
+      "password_update_failed": "Erreur lors du changement de mot de passe."
+    }
+  },
+  "enrollments": {
+    "status": {
+      "pending": "En attente",
+      "active": "Actif",
+      "completed": "Terminé",
+      "cancelled": "Annulé"
+    },
+    "payment_status": {
+      "unpaid": "Impayé",
+      "partial": "Partiel",
+      "paid": "Payé"
+    }
+  },
+  "settings": {
+    "title": "Paramètres Back-office",
+    "subtitle": "Contrôle des rôles, des pages visibles et de leur attribution réelle aux utilisateurs.",
+    "loading_users": "Chargement des utilisateurs...",
+    "no_users_found": "Aucun utilisateur de type profil n'est encore disponible pour une attribution de rôle personnalisé.",
+    "actions": {
+      "reset_defaults": "Réinitialiser par défaut",
+      "add_role": "Ajouter un rôle utilisateur",
+      "add_role_placeholder": "Ex: conseiller, caissier...",
+      "save_to_db": "Enregistrer en base",
+      "assign": "Attribuer",
+      "confirm_save": "Confirmer et enregistrer",
+      "confirm_assignment": "Confirmer l'attribution",
+      "close": "Fermer"
+    },
+    "labels": {
+      "active_role": "Rôle actif",
+      "system_role": "Rôle système",
+      "custom_role": "Rôle personnalisé",
+      "default_role": "Rôle système par défaut",
+      "new_role": "Nouveau rôle"
+    },
+    "sections": {
+      "role_catalog": "Catalogue des rôles",
+      "role_catalog_subtitle": "Les rôles prédéfinis restent verrouillés. Le superadmin peut en ajouter d'autres.",
+      "visible_pages": "Pages visibles",
+      "role_assignment": "Attribution réelle des rôles",
+      "role_assignment_subtitle": "Chaque utilisateur garde son rôle système, avec en plus un rôle personnalisé optionnel pour la navigation et les pages visibles.",
+      "user_info": "Utilisateur",
+      "security": "Sécurité"
+    },
+    "notifications": {
+      "save_success": "Paramètres enregistrés dans Supabase.",
+      "local_visibility_updated": "Visibilité locale mise à jour.",
+      "role_added_locally": "Nouveau rôle ajouté localement.",
+      "reset_defaults": "Paramètres des rôles réinitialisés.",
+      "role_assigned": "Rôle utilisateur attribué et synchronisé avec Supabase.",
+      "role_reset": "Retour au rôle système enregistré dans Supabase."
+    },
+    "errors": {
+      "load_failed": "Impossible de charger les rôles utilisateurs.",
+      "save_failed": "Erreur lors de l'enregistrement en base de données.",
+      "role_exists": "Ce rôle existe déjà.",
+      "no_role_change": "Aucun changement de rôle à enregistrer pour cet utilisateur.",
+      "assign_failed": "Impossible d'attribuer le rôle utilisateur."
+    },
+    "views": {
+      "dashboard": "Tableau de Bord",
+      "preregistration": "Pré-inscriptions",
+      "users": "Utilisateurs",
+      "sessions": "Sessions",
+      "attendance": "Présences",
+      "registration": "Validations",
+      "ratings": "Évaluations",
+      "pedagogy": "Pédagogie",
+      "internships": "Stages",
+      "defenses": "Soutenances",
+      "manage_courses": "Gestion Cours",
+      "shop_orders": "Commandes",
+      "messaging": "Messages",
+      "purchase": "Achat Cours",
+      "finance": "Finance",
+      "myprofile": "Mon Profil",
+      "settings": "Paramètres"
+    },
+    "modals": {
+      "confirm_save_title": "Confirmer l'enregistrement",
+      "confirm_save_subtitle": "Les rôles et les pages visibles du rôle actif vont être synchronisés avec Supabase. Voulez-vous continuer ?",
+      "confirm_assignment_title": "Confirmer l'attribution du rôle",
+      "confirm_assignment_subtitle": "Cette action enregistre le rôle personnalisé dans Supabase et sera appliquée à la prochaine résolution de session de cet utilisateur.",
+      "success_title": "Enregistrement réussi",
+      "success_subtitle": "Les paramètres de visibilité ont été synchronisés avec la base de données."
+    }
+  },
+  "ratings": {
+    "title": "Feedback mutuel & notation",
+    "subtitle": "Mêmes élèves et mêmes formateurs que Sessions, Présence et Validation inscription.",
+    "tabs": {
+      "admin": "Admin",
+      "secretary": "Secrétaire",
+      "trainer": "Formateur",
+      "student": "Élève"
+    },
+    "stats": {
+      "top_trainers": "Top formateurs",
+      "top_students": "Top élèves",
+      "last_feedbacks": "Derniers feedbacks",
+      "based_on": "Basé sur {{count}} avis",
+      "based_on_notes": "Basé sur {{count}} notes"
+    },
+    "cards": {
+      "student_note": "Note élève",
+      "trainer_review": "Avis formateur",
+      "details": "Détails",
+      "view_details": "Voir les détails",
+      "posted_at": "Posté le",
+      "unknown_user": "Utilisateur inconnu"
+    },
+    "labels": {
+      "training_pack": "Pack de formation",
+      "loading_data": "Chargement des données..."
+    },
+    "trainer_space": {
+      "title": "Évaluer vos élèves",
+      "subtitle": "Sélectionnez un élève réel puis notez sa réactivité et sa compréhension.",
+      "current_trainer": "Formateur actuel",
+      "select_student": "Sélectionner l'élève",
+      "reactivity": "Réactivité au cours",
+      "comprehension": "Compréhension du logiciel",
+      "comment_label": "Commentaire pédagogique",
+      "comment_placeholder": "Ex: Très réactif, bonne progression cette semaine...",
+      "submit": "Valider la notation",
+      "no_students": "Aucun élève disponible pour le moment."
+    },
+    "student_space": {
+      "title": "Donner votre avis",
+      "subtitle": "Feedback élève vers formateur sur les personnes réelles du staff.",
+      "select_trainer": "Choisir le formateur",
+      "quality": "Qualité pédagogique",
+      "clarity": "Clarté des explications",
+      "availability": "Disponibilité",
+      "comment_label": "Commentaire",
+      "comment_placeholder": "Ex: Explications très claires, merci...",
+      "submit": "Envoyer mon feedback",
+      "real_people_hint": "Feedback lié aux personnes réelles (élève {{student}} et formateur {{trainer}}).",
+      "no_trainers": "Aucun formateur ou élève disponible."
+    },
+    "modals": {
+      "detail_title": "Détail du feedback",
+      "sent_by": "Envoyé par",
+      "received_by": "Reçu par",
+      "comment": "Commentaire",
+      "criteria": "Critères notés",
+      "close": "Fermer"
+    },
+    "popups": {
+      "save_error_title": "Enregistrement impossible",
+      "save_error_message": "Sélectionnez un formateur et un élève avant de valider.",
+      "invalid_rating_title": "Notation invalide",
+      "invalid_rating_message": "Toutes les notes sont à 0 et le commentaire est vide. Ajoutez au moins une note ou un commentaire.",
+      "save_success_title": "Notation enregistrée",
+      "save_success_message": "La notation de {{name}} a été enregistrée avec succès.",
+      "db_error_title": "Erreur Base de données",
+      "feedback_sent_title": "Feedback envoyé",
+      "feedback_sent_message": "Votre feedback pour {{name}} a été enregistré."
+    },
+    "confirm_message": "Êtes-vous sûr de vouloir enregistrer cette évaluation ? Cette action est limitée à une fois par mois.",
+    "already_rated_title": "Déjà noté ce mois-ci",
+    "already_rated_desc": "Vous avez déjà évalué cette personne. Voici votre note :",
+    "next_rating_available": "Prochaine évaluation disponible dans :"
+  },
+  "internships": {
+    "title": "Gestion des stages",
+    "subtitle": "Pilotage des agences, validation d'aptitude et passage élève vers stagiaire.",
+    "add_agency": "Ajouter une agence",
+    "loading_error": "Erreur lors du chargement des données",
+    "agencies_card": {
+      "title": "Agences de stage",
+      "subtitle": "Répertoire des structures d'accueil et places disponibles.",
+      "filters": {
+        "all": "Toutes",
+        "available": "Disponibles",
+        "full": "Complètes"
+      },
+      "loading": "Chargement des agences...",
+      "no_agencies": "Aucune agence disponible.",
+      "places": "{{count}} places",
+      "full": "Complet",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "delete_confirm": "Échec de la suppression de l'agence"
+    },
+    "history_card": {
+      "title": "Historique des validations",
+      "subtitle": "Traçabilité des décisions formateur et administration."
+    },
+    "validation_card": {
+      "title": "Validation des stagiaires",
+      "subtitle": "Étape 1 par le personnel, étape 2 par l'administration. Les élèves non approuvés restent élèves.",
+      "loading": "Chargement des candidats...",
+      "current_role": "Rôle actuel : {{role}}",
+      "student": "Élève",
+      "intern": "Stagiaire",
+      "recommended_agency": "Agence recommandée : {{name}}",
+      "step1_title": "Étape 1 - Personnel",
+      "step2_title": "Étape 2 - Admin / Secrétaire",
+      "aptitude_label": "Marquer apte",
+      "unfit_label": "Non apte",
+      "validate_label": "Valider en stagiaire",
+      "reject_label": "Refuser",
+      "recommended_agency_label": "Agence recommandée",
+      "no_agency_option": "Aucune agence",
+      "comment_placeholder": "Ajouter un commentaire",
+      "aptitude_error": "Échec de la mise à jour de l'aptitude",
+      "finalize_error": "Échec de la finalisation de la validation"
+    },
+    "modals": {
+      "new_agency_title": "Nouvelle agence",
+      "edit_agency_title": "Modifier l'agence",
+      "subtitle": "Configurez les informations de la structure d'accueil.",
+      "form_error": "Veuillez remplir tous les champs obligatoires.",
+      "slots_error": "Le nombre de places doit être positif.",
+      "save_error": "Échec de l'enregistrement de l'agence.",
+      "name_label": "Nom",
+      "phone_label": "Téléphone",
+      "address_label": "Adresse",
+      "email_label": "Email",
+      "description_label": "Description",
+      "slots_label": "Places disponibles",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saving": "Enregistrement..."
+    },
+    "statuses": {
+      "pending": "En attente",
+      "approved": "Approuvé",
+      "rejected": "Refusé",
+      "unknown": "Inconnu"
+    }
+  },
+  "validations": {
+    "title": "Validation inscription",
+    "subtitle": "Suivi des validations et des avances. Les encaissements se font uniquement dans la page Finance.",
+    "total_collected_reg": "Total Encaissé (Inscr.)",
+    "total_tuition_collected": "Total Scolarité",
+    "validator": {
+      "search_placeholder": "Rechercher un élève par nom...",
+      "status_ok": "Comptes à jour",
+      "status_late": "Défaut de paiement",
+      "table": {
+        "student_pack": "Élève & Pack",
+        "session": "Session",
+        "invoices": "Factures",
+        "registration_fee": "Inscription (15K)",
+        "tuition": "Scolarité (Tranches)",
+        "status": "Statut"
+      }
+    },
+    "payment_registration": "Paiement inscription",
+    "payment_tuition": "Avance scolarité",
+    "errors": {
+      "payment_failed": "Le paiement a échoué",
+      "advance_failed": "L'enregistrement de l'avance a échoué"
+    }
+  },
+  "finance": {
+    "title": "Gestion Financière",
+    "subtitle": "Encaissements, reçus et solde global de ASTA Academy.",
+    "stats": {
+      "total_revenue": "Revenu Total",
+      "total_expenses": "Dépenses Totales",
+      "net_balance": "Solde Net",
+      "pending_payments": "Paiements en attente",
+      "movements": "{{count}} mouvements",
+      "paid_files": "{{count}} dossiers réglés",
+      "pending_files": "{{count}} dossiers en attente",
+      "net_desc": "Encaissé - soldes restants",
+      "total_in": "Total Entrées",
+      "total_in_desc": "Inscriptions + avances formation",
+      "total_out": "Total Sorties",
+      "total_out_desc": "Dépenses validées par l'administration"
+    },
+    "journal": {
+      "title": "Journal de Caisse",
+      "subtitle": "Mouvements réels et opérations manuelles",
+      "validate_hint": "Cliquer pour valider",
+      "manual_op": "Opération manuelle",
+      "receipt_hint": "Cliquer pour voir le reçu",
+      "no_movements": "Aucun mouvement enregistré pour le moment."
+    },
+    "revenue": {
+      "evolution_title": "Évolution des Revenus",
+      "evolution_subtitle": "Tendances sur les 6 derniers mois",
+      "total_collected": "Total Encaissé",
+      "paid_files_count": "{{count}} dossiers réglés",
+      "pending_files_count": "{{count}} dossiers en attente",
+      "billing_title": "Gestion de Facturation",
+      "billing_subtitle": "Suivez les frais d'inscription et les avances de scolarité",
+      "registration_paid": "Inscription réglée",
+      "pay_registration": "Régler Inscription ({{amount}})",
+      "advance_placeholder": "Montant avance",
+      "record_advance": "Enregistrer Avance",
+      "no_enrollments": "Aucune inscription trouvée.",
+      "invoice_reg": "Facture Inscription",
+      "invoice_tuition": "Facture Formation",
+      "invoice_preview": "Aperçu avant impression",
+      "payment_success": "Le paiement d'inscription de {{amount}} pour {{name}} a été validé avec succès.",
+      "advance_success": "Une avance de {{amount}} a été enregistrée pour {{name}}."
+    },
+    "debts": {
+      "total_unpaid": "Total Impayés",
+      "total_unpaid_desc": "Soldes restants à encaisser",
+      "late_students": "Élèves en retard",
+      "late_students_desc": "Élèves avec solde non nul",
+      "list_title": "Liste des Impayés",
+      "list_subtitle": "Suivi global des élèves avec dettes",
+      "no_debts": "Aucun impayé pour le moment."
+    },
+    "profit": {
+      "net_profit_title": "Suivi du Bénéfice Net",
+      "net_profit_subtitle": "Entrées vs Sorties",
+      "income": "Entrées",
+      "expenses": "Sorties",
+      "estimated_profit": "Solde Net Estimé",
+      "estimated_profit_desc": "Total encaissé moins dépenses en attente"
+    },
+    "table": {
+      "student": "Élève",
+      "formation": "Formation",
+      "status": "Statut",
+      "invoices": "Factures",
+      "collections": "Encaissements",
+      "pack": "Pack",
+      "amount_due": "Montant dû",
+      "session": "Session",
+      "total_amount": "Montant total",
+      "already_paid": "Déjà versé",
+      "remaining": "Reste à payer",
+      "missing": "Manquant :",
+      "for_month": "pour le mois",
+      "tuition_up_to_date": "Scolarité à jour"
+    },
+    "actions": {
+      "in": "Entrée",
+      "out": "Sortie"
+    },
+    "status": {
+      "paid": "Soldé",
+      "pending": "En attente"
+    },
+    "errors": {
+      "invoice_details_failed": "Échec du chargement des détails de la facture",
+      "create_failed": "Échec de la création de la transaction",
+      "approve_failed": "Échec de l'approbation de la transaction",
+      "reject_failed": "Échec du rejet de la transaction"
+    },
+    "validator": {
+      "session_undefined": "Session non définie",
+      "start_date_undefined": "Début non défini",
+      "blocked": "Bloqué",
+      "payment_default": "Défaut de paiement",
+      "valid": "Valide",
+      "account_up_to_date": "Compte à jour",
+      "calculation_rules": "Calcul des tranches",
+      "calculation_desc": "Le montant mensuel est calculé en divisant le prix du pack par sa durée.",
+      "blocking_rules": "Règle de blocage",
+      "blocking_desc": "Si le total versé est inférieur au cumul des tranches dues, l'accès est suspendu.",
+      "payment_flow": "Flux de paiement",
+      "payment_flow_desc": "Paiements gérés dans Finance",
+      "sync_notice": "Suivi synchronisé avec Finance",
+      "validation_date": "Date de validation",
+      "session_start": "Début session",
+      "session_end": "Fin session",
+      "payment_history": "Historique paiements",
+      "deadlines": "Échéances",
+      "deadline_n": "Échéance {{n}}",
+      "pay_before": "À régler avant le",
+      "no_payment_found": "Aucun paiement trouvé",
+      "registration_fees": "Frais d'inscription",
+      "tuition_advance": "Avance formation",
+      "status_paid": "Payé",
+      "status_partial": "Partiel",
+      "status_pending": "En attente",
+      "calculation_example": "Ex : 300 000 / 3 mois = 100 000 F / mois"
+    },
+    "invoice": {
+      "quantity": "Quantité",
+      "total_to_pay": "Montant total à payer",
+      "amount_paid": "Montant Versé",
+      "remaining_to_pay": "Reste à Payer",
+      "document_preview": "Aperçu du document",
+      "academic_details": "Détails Académiques",
+      "status_paid": "Soldé",
+      "status_partial": "Paiement Partiel",
+      "total_due": "Montant total dû",
+      "already_paid": "Déjà payé (avant ce reçu)",
+      "paid_today": "Montant versé ce jour",
+      "footer_line1": "Inscription à l'admission, puis règlement par tranches selon échéancier.",
+      "footer_line2": "Document généré automatiquement - ASTA ArchiSoft Training Academy.",
+      "address_line1": "Avenue de l'Indépendance, Immeuble Horizon",
+      "address_line2": "Yaoundé, Cameroun",
+      "email_unknown": "Non renseigné"
+    },
+    "transaction_modal": {
+      "manual_operation": "Enregistrement d'une opération manuelle",
+      "max_amount_hint": "Montant maximum possible à retirer pour atteindre zéro.",
+      "label": "Libellé",
+      "concerned": "Concerné",
+      "operation_amount": "Montant de l'opération"
+    }
+  },
+  "sessions_manager": {
+    "title": "Gestion des Sessions",
+    "subtitle": "Toutes les données de cette page sont chargées depuis la base de données Supabase.",
+    "loading": "Chargement des sessions...",
+    "search_placeholder": "Rechercher une session...",
+    "stats": {
+      "active": "Sessions Actives",
+      "enrolled": "Élèves inscrits",
+      "capacity": "Taux de remplissage",
+      "students": "Élèves Inscrits",
+      "occupancy": "Taux de Remplissage"
+    },
+    "badges": {
+      "ongoing": "En cours",
+      "completed": "Terminée",
+      "cancelled": "Annulée",
+      "upcoming": "À venir"
+    },
+    "actions": {
+      "new": "Nouvelle Session",
+      "edit": "Modifier",
+      "back": "Retour aux sessions",
+      "add_student": "Inscrire un élève",
+      "remove": "Retirer",
+      "remove_blocked": "Retrait bloqué",
+      "remove_hint": "Retrait bloqué : les frais d'inscription sont déjà payés.",
+      "remove_confirm": "Retirer cet élève de la session"
+    },
+    "table": {
+      "student": "Élève",
+      "id": "Matricule",
+      "date": "Date d'inscription",
+      "status": "Statut",
+      "action": "Action",
+      "payment_status": {
+        "paid": "À jour",
+        "partial": "Partiel",
+        "pending": "En attente"
+      },
+      "no_students": "Aucun élève inscrit dans cette session."
+    },
+    "details": {
+      "cohort": "Détails de la cohorte",
+      "start": "Début",
+      "end": "Fin",
+      "places": "Places",
+      "schedule": "Horaires",
+      "days": "Jours",
+      "program": "Programme associé",
+      "training": "Formation",
+      "enrollment_list": "Liste des inscrits",
+      "enrollment_summary": "{{count}} élèves sur {{max}} places"
+    },
+    "modals": {
+      "session": {
+        "new_title": "Nouvelle Session",
+        "edit_title": "Modifier la Session",
+        "subtitle": "Enregistrée directement en base de données.",
+        "name": "Nom de la session",
+        "training": "Formation",
+        "training_placeholder": "Sélectionner une formation",
+        "start": "Date de début",
+        "end": "Date de fin",
+        "capacity": "Capacité",
+        "status": "Statut",
+        "schedule": "Horaires préférés",
+        "schedule_placeholder": "Choisir une option",
+        "days": "Jours de cours"
+      },
+      "add_student": {
+        "title": "Inscrire un élève",
+        "subtitle": "Inscription réelle en base de données.",
+        "select": "Élève disponible",
+        "select_placeholder": "Sélectionner un élève"
+      }
+    },
+    "errors": {
+      "save": "Erreur lors de la création de la session.",
+      "enroll": "Erreur lors de l'inscription de l'élève.",
+      "password": "Échec de la création du compte",
+      "remove": "Échec de la suppression de l'inscription"
+    },
+    "no_sessions": "Aucune session ne correspond à votre recherche."
+  },
+  "public_registration": {
+    "nav": {
+      "already_have_account": "Déjà un compte ? Connectez-vous"
+    },
+    "hero": {
+      "start_date": "Prochaine Rentrée : 2026",
+      "objectives_title": "Points Forts",
+      "outcomes_title": "Débouchés",
+      "registration_note": "Note : Les frais d'inscription de <span class=\"font-black\">15 000 FCFA</span> sont obligatoires.",
+      "slides": {
+        "architecture": {
+          "title": "Conception Architecturale & <span class=\"text-[#1e40af]\">CAO</span>",
+          "subtitle": "Maîtrisez l'intégralité du processus architectural, de la conception à la présentation finale.",
+          "obj1": "Modélisation 3D pro",
+          "obj2": "Rendus photoréalistes",
+          "obj3": "Calcul de structures",
+          "obj4": "Méthodologie BIM",
+          "out1": "Dessinateur projeteur",
+          "out2": "Designer 2D/3D",
+          "out3": "Infographiste 3D",
+          "out4": "Expert Robot CBS"
+        },
+        "it": {
+          "title": "Informatique & <span class=\"text-[#1e40af]\">Développement</span>",
+          "subtitle": "Devenez un expert du code, des systèmes d'information et de la cybersécurité.",
+          "obj1": "Développement Fullstack",
+          "obj2": "Applications Mobiles",
+          "obj3": "Sécurité des systèmes",
+          "obj4": "Déploiement Cloud",
+          "out1": "Développeur Fullstack",
+          "out2": "Analyste Sécurité",
+          "out3": "Administrateur Systèmes",
+          "out4": "Lead Tech"
+        },
+        "management": {
+          "title": "Gestion & <span class=\"text-[#1e40af]\">Management</span>",
+          "subtitle": "Optimisez l'organisation et devenez le pilier de la gestion en entreprise moderne.",
+          "obj1": "Secrétariat bureautique",
+          "obj2": "Gestion comptable",
+          "obj3": "Marketing Digital",
+          "obj4": "Ressources Humaines",
+          "out1": "Secrétaire Comptable",
+          "out2": "Responsable Marketing",
+          "out3": "Office Manager",
+          "out4": "Assistant RH"
+        },
+        "engineering": {
+          "title": "Ingénierie & <span class=\"text-[#1e40af]\">Technologies</span>",
+          "subtitle": "Concevez et maintenez les infrastructures de demain avec précision et innovation.",
+          "obj1": "Génie Civil",
+          "obj2": "Énergies Renouvelables",
+          "obj3": "Électricité & Domotique",
+          "obj4": "Maintenance Industrielle",
+          "out1": "Ingénieur Travaux",
+          "out2": "Expert Solaire",
+          "out3": "Technicien Spécialisé",
+          "out4": "Chef de Projet BTP"
+        }
+      }
+    },
+    "form": {
+      "title": "Pré-inscription",
+      "subtitle": "Remplissez vos informations pour réserver votre place.",
+      "labels": {
+        "full_name": "Nom complet",
+        "email": "Email",
+        "phone": "Téléphone (WhatsApp)",
+        "social_status": "Statut social",
+        "city": "Ville de résidence",
+        "neighborhood": "Quartier de résidence",
+        "packs": "Packs de formation",
+        "software_used": "Quels logiciels utilisez-vous ?",
+        "preferred_schedule": "Horaires préférés",
+        "proposed_session": "Session proposée",
+        "other_software": "Précisez le logiciel"
+      },
+      "placeholders": {
+        "full_name": "Ex : Jean Dupont",
+        "email": "jean@example.com",
+        "phone": "6xx xxx xxx",
+        "social_status": "Votre statut",
+        "city": "Ex : Yaoundé",
+        "neighborhood": "Ex : Bastos, Essos, Mvan...",
+        "schedule": "Choisir une option",
+        "session": "Choisir une session",
+        "session_optional": "Pas de session (Facultatif)",
+        "select_pack_first": "Choisissez d'abord un pack"
+      },
+      "loading": {
+        "packs": "Chargement des packs...",
+        "sessions": "Chargement des sessions..."
+      },
+      "errors": {
+        "packs_load": "Impossible de charger les packs pour le moment.",
+        "sessions_load": "Impossible de charger les sessions pour ce pack pour le moment.",
+        "required_fields": "Veuillez remplir les champs obligatoires.",
+        "submit_failed": "Erreur lors de l'envoi. Veuillez réessayer."
+      },
+      "pack_card": {
+        "type": "Pack formation",
+        "no_description": "Description du pack indisponible.",
+        "duration": "Durée :",
+        "fees": "Frais :"
+      },
+      "submit": "Soumettre ma candidature",
+      "submitting": "Envoi en cours..."
+    },
+    "success": {
+      "title": "Candidature envoyée !",
+      "message": "Merci <span class=\"font-black text-[#1e40af]\">{{name}}</span>. Votre dossier est en cours de traitement.",
+      "next_step": "Prochaine étape",
+      "next_step_desc": "Pour valider votre dossier et garantir votre place au démarrage de la prochaine session, merci de vous présenter au centre :",
+      "address": "Yaoundé, Nkoabang (Immeuble face Emergence Bar)",
+      "whatsapp": "+237 687 397 992",
+      "academy_name": "d'ASTA ArchiSoft Training Academy",
+      "email_label": "Email :",
+      "email_value": "astatrainingacademy7@gmail.com",
+      "new_registration": "Nouvelle inscription"
+    },
+    "footer": {
+      "quote": "\"Formez-vous aujourd'hui, bâtissez le monde de demain.\""
+    }
+  },
+  "landing": {
+    "nav": {
+      "login": "Se connecter",
+      "register": "S'inscrire"
+    },
+    "hero": {
+      "courses": "Architecture & Dessin Bâtiment",
+      "design": "Designer Pro & UI/UX",
+      "cyber": "Sécurité Informatique",
+      "management": "Secrétariat & Gestion",
+      "civil": "Génie Civil & Construction",
+      "structure": "Calcul de Structure",
+      "ai": "Intelligence Artificielle",
+      "web": "Développement Web Fullstack",
+      "bim": "Modélisation BIM",
+      "domotics": "Domotique & Smart Home",
+      "energy": "Énergies Renouvelables",
+      "maintenance": "Maintenance Industrielle",
+      "courses_desc": "Maîtrisez les outils de conception 2D et 3D pour donner vie à vos projets architecturaux avec une précision professionnelle.",
+      "design_desc": "Devenez un expert du design numérique. Créez des interfaces intuitives et des identités visuelles percutantes.",
+      "cyber_desc": "Protégez les infrastructures critiques et apprenez à contrer les cyberattaques les plus complexes.",
+      "management_desc": "Optimisez l'organisation administrative et devenez le pilier de la gestion en entreprise moderne.",
+      "civil_desc": "Participez aux grands chantiers de demain. De la planification à la réalisation d'infrastructures durables.",
+      "structure_desc": "Maîtrisez la science des forces. Concevez des bâtiments sûrs et optimisés avec les derniers logiciels.",
+      "ai_desc": "Explorez la frontière de l'innovation. Intégrez l'IA dans vos processus métier pour une productivité décuplée.",
+      "web_desc": "Construisez le web de demain. Du front-end élégant au back-end robuste, devenez un développeur complet.",
+      "bim_desc": "La révolution numérique du bâtiment. Gérez le cycle de vie complet d'une construction en 3D collaborative.",
+      "domotics_desc": "Connectez le futur. Concevez des espaces intelligents et automatisés pour un confort et une sécurité optimisés.",
+      "energy_desc": "Engagez-vous pour la planète. Devenez expert en solutions énergétiques durables et solaires.",
+      "maintenance_desc": "Assurez la continuité. Apprenez à maintenir et optimiser les systèmes de production automatisés modernes.",
+      "mkt_desc": "Propulsez les marques vers le succès. Maîtrisez les réseaux sociaux, le SEO et la stratégie de contenu.",
+      "accounting_desc": "La rigueur au service de la performance. Gérez les flux financiers et guidez les décisions stratégiques.",
+      "networks_desc": "Connectez le monde. Déployez et sécurisez les infrastructures de communication haut débit.",
+      "interior_desc": "Sublimez les espaces de vie. Alliez esthétique et fonctionnalité pour créer des intérieurs d'exception.",
+      "urbanism_desc": "Repensez la ville. Concevez des espaces urbains harmonieux, durables et adaptés aux nouveaux usages.",
+      "cta_title": "Rejoignez l'Élite de la Formation",
+      "cta_desc": "Transformez votre passion en expertise. Inscrivez-vous dès aujourd'hui et accédez à nos programmes d'excellence.",
+      "cta_start": "Démarrer l'aventure",
+      "learn_more": "En savoir plus"
+    },
+    "features": {
+      "pedagogy": {
+        "title": "Pédagogie de Pointe",
+        "desc": "Nos programmes sont conçus avec les leaders du secteur pour garantir une maîtrise parfaite des logiciels et méthodes actuels.",
+        "item1": "Formations certifiantes",
+        "item2": "Projets réels d'entreprise",
+        "item3": "Encadrement personnalisé",
+        "item4": "Logiciels de dernière génération"
+      },
+      "admissions": {
+        "title": "Admissions Digitales",
+        "desc": "Inscrivez-vous en quelques clics. Suivi transparent de votre dossier et validation rapide."
+      },
+      "network": {
+        "title": "Réseau d'Agences",
+        "desc": "Un large réseau de partenaires pour vos stages et une immersion professionnelle garantie dès le premier jour."
+      },
+      "evaluation": {
+        "title": "Évaluation & Feedback",
+        "desc": "Un système de notation continue et des feedbacks détaillés pour vous aider à progresser rapidement et efficacement."
+      },
+      "stats": {
+        "insertion": "Insertion",
+        "students": "Étudiants"
+      },
+      "main_title": "L'excellence académique au service de votre avenir",
+      "main_subtitle": "Une approche pédagogique innovante, combinant théorie de pointe et pratique immersive en entreprise."
+    },
+    "footer": {
+      "formations": "Formations",
+      "about": "À propos",
+      "contact": "Contact",
+      "legal": "Mentions Légales",
+      "rights": "© 2026 ASTA Archisoft Training Academy. Tous droits réservés."
+    }
+  },
+  "login": {
+    "title": "Connexion",
+    "desc": "Accédez à votre espace academy",
+    "email_label": "Adresse email",
+    "password_label": "Mot de passe",
+    "submit": "Se connecter",
+    "submitting": "Connexion...",
+    "hero_title": "Formez les futurs experts de l'architecture numérique.",
+    "hero_subtitle": "Une plateforme unique pour l'admission, le suivi pédagogique, la finance, les stages et la coordination des sessions.",
+    "features": {
+      "admissions": {
+        "title": "Admissions",
+        "desc": "Pré-inscriptions, validation des dossiers et parcours candidat."
+      },
+      "pedagogy": {
+        "title": "Pédagogie",
+        "desc": "Sessions, contenus et suivi des apprentissages en temps réel."
+      },
+      "internships": {
+        "title": "Stages",
+        "desc": "Pilotage des agences, validations et passage élève vers stagiaire."
+      }
+    },
+    "secure_badge": "Sécurisé par ASTA Auth",
+    "public_reg": {
+      "label": "Inscription publique",
+      "title": "S'inscrire à une formation",
+      "desc": "Réservez votre place et envoyez votre dossier en ligne."
+    }
+  },
+  "student_dashboard": {
+    "loading": "Chargement de votre espace élève...",
+    "error_link": "Impossible de retrouver la fiche élève liée à ce compte. Vérifiez le lien entre `profiles` et `students`.",
+    "access_limited": "Accès limité : inscription en attente",
+    "regularize_fees": "Veuillez régulariser vos frais d'inscription ({{amount}}) auprès de la secrétaire pour débloquer votre matricule et vos cours.",
+    "registration_debt": "Dette inscription",
+    "title": "Espace Élève",
+    "welcome": "Bienvenue, {{name}}. Suivez votre progression, vos paiements et vos cours.",
+    "student_code": "Matricule",
+    "generating": "En cours de génération",
+    "blocked": "BLOQUÉ",
+    "current_training": "Formation en cours",
+    "no_active_training": "Aucune formation active",
+    "attendance": "Assiduité",
+    "registration_status": "Statut inscription",
+    "status_validated": "Validée",
+    "status_pending": "En attente",
+    "global_payment": "Paiement global",
+    "remaining_to_pay": "Reste à payer",
+    "next_courses": "Prochains cours de la session",
+    "no_planned_courses": "Aucun cours planifié disponible pour cette session.",
+    "attendance_title": "Présence",
+    "rate": "Taux",
+    "presents": "Présents",
+    "absences": "Absences",
+    "recent_payments": "Paiements récents",
+    "no_recent_payments": "Aucun paiement enregistré pour le moment.",
+    "financial_status": "État financier",
+    "already_paid": "Déjà versé : {{amount}}",
+    "history": "Historique",
+    "installment": "Versement",
+    "no_history": "Aucun versement retrouvé.",
+    "pay_by_card": "Régler par carte",
+    "documents": "Documents",
+    "receipt_of": "Reçu du {{date}}",
+    "no_documents": "Aucun document de paiement disponible pour le moment."
+  },
+  "COMMON": {
+    "STATUS": {
+      "ONLINE": "EN LIGNE",
+      "OFFLINE": "HORS LIGNE"
+    }
+  },
+  "USERS": {
+    "PROFILE": {
+    }
+  },
+  "PEDAGOGY": {
+    "DETAILS": {
+      "PROGRAM": "PROGRAMME",
+      "STEPS_LABEL": "ÉTAPES"
+    },
+    "ACTIONS": {
+      "EDIT_SOFTWARE": "MODIFIER LE LOGICIEL"
+    }
+  },
+  "sessions": {
+    "loading_cohort": "Chargement de la cohorte..."
+  },
+  "trainer": {
+    "dashboard": {
+      "welcome": "Bienvenue, {{name}}. Gérez vos logiciels et le suivi de vos élèves.",
+      "steps_validated": "Étapes validées",
+      "pedagogical_program": "Programme pédagogique",
+      "last_activity": "Dernière activité",
+      "next_sessions": "Prochaines Séances",
+      "avg_success_rate": "Taux de réussite moyen"
+    }
+  }
+}
