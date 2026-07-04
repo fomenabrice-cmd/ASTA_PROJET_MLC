@@ -1484,6 +1484,7 @@
         "packs_load": "Impossible de charger les packs pour le moment.",
         "sessions_load": "Impossible de charger les sessions pour ce pack pour le moment.",
         "required_fields": "Veuillez remplir les champs obligatoires.",
+        "invalid_email": "Veuillez saisir une adresse email valide.",
         "submit_failed": "Erreur lors de l'envoi. Veuillez réessayer."
       },
       "pack_card": {
@@ -1505,7 +1506,18 @@
       "academy_name": "d'ASTA ArchiSoft Training Academy",
       "email_label": "Email :",
       "email_value": "astatrainingacademy7@gmail.com",
-      "new_registration": "Nouvelle inscription"
+      "new_registration": "Nouvelle inscription",
+      "modal": {
+        "congratulations": "Félicitations ! 🎉",
+        "received_title": "Demande de pré-inscription reçue",
+        "received_desc": "Nous avons bien reçu votre demande et vos informations ont été enregistrées avec succès.",
+        "visit_office_title": "Obtenez votre carte d'élève",
+        "visit_office_desc": "Vous pouvez dès à présent passer à nos bureaux pour valider votre pré-inscription et retirer directement votre carte d'élève.",
+        "contact_soon": "Notre équipe pédagogique vous contactera dans les plus brefs délais.",
+        "contacts_info": "Nos contacts & Localisation",
+        "btn_login": "Se connecter à mon compte",
+        "btn_new": "Faire une autre pré-inscription"
+      }
     },
     "footer": {
       "quote": "\"Formez-vous aujourd'hui, bâtissez le monde de demain.\""

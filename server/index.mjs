@@ -2,6 +2,8 @@ import express from 'express';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import 'dotenv/config';
+import { fileURLToPath } from 'node:url';
+import { z } from 'zod';
 import { createClient } from '@supabase/supabase-js';
 import {
   all,
@@ -62,18 +64,18 @@ const SUPERADMIN_EMAIL = process.env.VITE_SUPERADMIN_EMAIL;
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || '';
 const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || '';
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
-const supabaseAdmin =
-  SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY
-    ? createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
-        auth: { persistSession: false, autoRefreshToken: false },
-      })
-    : null;
-const supabasePublic =
-  SUPABASE_URL && SUPABASE_ANON_KEY
-    ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-        auth: { persistSession: false, autoRefreshToken: false },
-      })
-    : null;
+
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !SUPABASE_SERVICE_ROLE_KEY) {
+  throw new Error('CRITICAL ERROR: Missing required Supabase environment variables (VITE_SUPABASE_URL/SUPABASE_URL, VITE_SUPABASE_ANON_KEY/SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY).');
+}
+
+const supabaseAdmin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+  auth: { persistSession: false, autoRefreshToken: false },
+});
+
+const supabasePublic = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: { persistSession: false, autoRefreshToken: false },
+});
 const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
 const WHATSAPP_TOKEN = process.env.WHATSAPP_TOKEN || '';
 const WHATSAPP_PHONE_NUMBER_ID = process.env.WHATSAPP_PHONE_NUMBER_ID || '';
@@ -166,10 +168,21 @@ function validateTrustedOrigin(req, res, { allowMissing = true } = {}) {
 function applyRateLimit(bucket, limit, req, res) {
   const key = `${bucket}:${getClientAddress(req)}`;
   const now = Date.now();
-  const current = notificationRateLimits.get(key);
+
+  let current = null;
+  try {
+    current = get('SELECT count, reset_at AS resetAt FROM rate_limits WHERE key = @key', { key });
+  } catch (error) {
+    console.error('[RateLimit SQLite Read Error]', error);
+  }
 
   if (!current || current.resetAt <= now) {
-    notificationRateLimits.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    const resetAt = now + RATE_LIMIT_WINDOW_MS;
+    try {
+      run('INSERT OR REPLACE INTO rate_limits (key, count, reset_at) VALUES (@key, 1, @reset_at)', { key, reset_at: resetAt });
+    } catch (error) {
+      console.error('[RateLimit SQLite Write Error]', error);
+    }
     return true;
   }
 
@@ -180,7 +193,11 @@ function applyRateLimit(bucket, limit, req, res) {
     return false;
   }
 
-  current.count += 1;
+  try {
+    run('UPDATE rate_limits SET count = count + 1 WHERE key = @key', { key });
+  } catch (error) {
+    console.error('[RateLimit SQLite Update Error]', error);
+  }
   return true;
 }
 
@@ -494,7 +511,7 @@ function splitAddressParts(address) {
 }
 
 async function resolvePublicSession({ selectedTrainingId, selectedSessionId, preferredSchedule }) {
-  const client = supabaseAdmin || supabasePublic;
+  const client = supabasePublic;
   if (!client || (!selectedTrainingId && !selectedSessionId)) {
     return null;
   }
@@ -742,42 +759,16 @@ async function queueWhatsApp({ phone, message }) {
   return { ok: true, queued: true, degraded: false };
 }
 
-async function syncToGoogleSheet(data) {
-  const url = process.env.GOOGLE_SHEET_WEBAPP_URL;
-  if (!url) {
-    console.warn('[GoogleSheet] GOOGLE_SHEET_WEBAPP_URL missing. Sync skipped.');
-    return;
-  }
-
-  console.log('[GoogleSheet] Syncing data:', JSON.stringify(data));
-
-  try {
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    });
-    
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error('[GoogleSheet] Sync failed with status:', response.status, errorText);
-    } else {
-      const result = await response.json().catch(() => ({}));
-      console.log('[GoogleSheet] Sync successful:', result);
-    }
-  } catch (error) {
-    console.error('[GoogleSheet] Sync error:', error.message);
-  }
-}
+// Google Sheets integration disabled
 
 // app.use(attachAuth); is removed. Auth is now handled by requireSupabaseAuth in each route.
 
 app.get('/api/public/sessions', async (req, res) => {
-  const client = supabaseAdmin || supabasePublic;
+  const client = supabasePublic;
   if (!client) {
     res.status(503).json({
+      ok: false,
       error: 'Serveur non configure pour lire les sessions publiques.',
-      details: 'Ajoutez VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY dans .env puis redemarrez le serveur.',
     });
     return;
   }
@@ -812,10 +803,24 @@ app.get('/api/public/sessions', async (req, res) => {
       })),
     });
   } catch (error) {
-    res.status(500).json({ ok: false, error: String(error) });
+    console.error('[API Error] /api/public/sessions:', error);
+    res.status(500).json({ ok: false, error: 'Une erreur interne est survenue.' });
   }
 });
 
+
+const PublicPreRegistrationSchema = z.object({
+  fullName: z.string().min(1, 'fullName est requis.'),
+  email: z.string().email('Format email invalide.'),
+  phone: z.string().min(6, 'phone doit faire au moins 6 caracteres.'),
+  socialStatus: z.string().min(1, 'Statut social est requis.'),
+  city: z.string().min(1, 'Ville de résidence est requise.'),
+  neighborhood: z.string().min(1, 'Quartier de résidence est requis.'),
+  pack: z.string().optional().nullable(),
+  packId: z.string().uuid('packId doit etre un UUID valide.').optional().nullable().or(z.literal('')),
+  softwareUsed: z.array(z.string()).default([]),
+  preferredSchedule: z.string().optional().nullable(),
+});
 
 app.post('/api/public/pre-registrations', requirePublicSubmissionAccess, async (req, res) => {
   try {
@@ -823,9 +828,15 @@ app.post('/api/public/pre-registrations', requirePublicSubmissionAccess, async (
     const client = supabaseAdmin || supabasePublic;
     if (!client) {
       res.status(503).json({
+        ok: false,
         error: 'Serveur non configure pour les pre-inscriptions publiques.',
-        details: 'Ajoutez VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY dans .env puis redemarrez le serveur.',
       });
+      return;
+    }
+
+    const parsed = PublicPreRegistrationSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ ok: false, error: 'Champs invalides.', details: parsed.error.format() });
       return;
     }
 
@@ -840,12 +851,7 @@ app.post('/api/public/pre-registrations', requirePublicSubmissionAccess, async (
       packId,
       softwareUsed,
       preferredSchedule,
-    } = req.body || {};
-
-    if (!fullName || !phone || !packId) {
-      res.status(400).json({ ok: false, error: 'fullName, phone et packId sont requis.' });
-      return;
-    }
+    } = parsed.data;
 
     const payload = {
       full_name: fullName,
@@ -856,18 +862,22 @@ app.post('/api/public/pre-registrations', requirePublicSubmissionAccess, async (
       neighborhood: neighborhood || null,
       education_level: socialStatus || null,
       profession: socialStatus || null,
-      selected_training_id: packId,
+      selected_training_id: packId || null,
       selected_session_id: null,
       motivation: pack || null,
       software_used: Array.isArray(softwareUsed) ? softwareUsed : [],
       status: 'pending',
     };
 
-    const { data: trainingCenter } = await client
-      .from('trainings')
-      .select('center_id')
-      .eq('id', packId)
-      .maybeSingle();
+    let trainingCenter = null;
+    if (packId) {
+      const { data } = await client
+        .from('trainings')
+        .select('center_id')
+        .eq('id', packId)
+        .maybeSingle();
+      trainingCenter = data;
+    }
 
     if (trainingCenter?.center_id) {
       payload.center_id = trainingCenter.center_id;
@@ -887,19 +897,7 @@ app.post('/api/public/pre-registrations', requirePublicSubmissionAccess, async (
 
     console.log('[DEBUG] /api/public/pre-registrations: starting insertion for', fullName);
     
-    // PRIORITÉ : Sync to Google Sheet first
-    await syncToGoogleSheet({
-      fullName,
-      email,
-      phone,
-      socialStatus,
-      city,
-      neighborhood,
-      pack,
-      preferredSchedule,
-      selectedSessionName: '-',
-      source: 'public_web',
-    });
+
 
     console.log('[DEBUG] /api/public/pre-registrations: using client', supabaseAdmin ? 'ADMIN' : 'PUBLIC');
 
@@ -988,11 +986,11 @@ app.post('/api/public/pre-registrations', requirePublicSubmissionAccess, async (
     });
   } catch (error) {
     console.error('[API Error] /api/public/pre-registrations:', error);
-    res.status(500).json({ 
-      ok: false, 
-      error: error?.message || String(error),
+    res.status(500).json({
+      ok: false,
+      error: error?.message || 'Une erreur interne est survenue. Veuillez reessayer.',
       details: error?.details || null,
-      code: error?.code || null
+      code: error?.code || null,
     });
   }
 });
@@ -2138,7 +2136,7 @@ app.post('/api/accounts', requireSupabaseAuth(ADMIN_ROLES), (req, res) => {
   }
 });
 
-app.get('/api/pre-registrations', (_req, res) => {
+app.get('/api/pre-registrations', requireSupabaseAuth(['admin', 'secretary']), (_req, res) => {
   const rows = all(`
     SELECT *
     FROM pre_registrations
@@ -2147,7 +2145,7 @@ app.get('/api/pre-registrations', (_req, res) => {
   res.json(rows.map(mapPreRegistration));
 });
 
-app.post('/api/pre-registrations', (req, res) => {
+app.post('/api/pre-registrations', requireSupabaseAuth(['admin', 'secretary']), (req, res) => {
   const {
     fullName,
     email,
@@ -2346,7 +2344,7 @@ app.post('/api/registrations/:studentCode/pay-tuition', requireSupabaseAuth(REGI
   }
 });
 
-app.get('/api/attendance/staff', (req, res) => {
+app.get('/api/attendance/staff', requireSupabaseAuth(['admin', 'secretary', 'trainer']), (req, res) => {
   const attendanceDate = req.query.date || new Date().toISOString().split('T')[0];
   const rows = all(`
     SELECT
@@ -2363,7 +2361,7 @@ app.get('/api/attendance/staff', (req, res) => {
   res.json(rows);
 });
 
-app.put('/api/attendance/staff/:staffCode', (req, res) => {
+app.put('/api/attendance/staff/:staffCode', requireSupabaseAuth(['admin', 'secretary', 'trainer']), (req, res) => {
   const attendanceDate = req.body.date || new Date().toISOString().split('T')[0];
   const existing = get(`
     SELECT id
@@ -2412,7 +2410,7 @@ app.put('/api/attendance/staff/:staffCode', (req, res) => {
   res.json({ ok: true });
 });
 
-app.get('/api/attendance/students', (req, res) => {
+app.get('/api/attendance/students', requireSupabaseAuth(['admin', 'secretary', 'trainer']), (req, res) => {
   const attendanceDate = req.query.date || new Date().toISOString().split('T')[0];
   const sessionCode = req.query.sessionCode || 's1';
 
@@ -2429,7 +2427,7 @@ app.get('/api/attendance/students', (req, res) => {
   res.json(rows.map((row) => ({ ...row, isPresent: Boolean(row.isPresent) })));
 });
 
-app.put('/api/attendance/students', (req, res) => {
+app.put('/api/attendance/students', requireSupabaseAuth(['admin', 'secretary', 'trainer']), (req, res) => {
   const { sessionCode = 's1', studentCode, date, isPresent } = req.body;
   if (!studentCode || !date || typeof isPresent !== 'boolean') {
     res.status(400).json({ error: 'sessionCode, studentCode, date and isPresent are required.' });
@@ -2472,9 +2470,14 @@ app.get('/api/ratings', requireSupabaseAuth(RATING_ROLES), (_req, res) => {
 });
 
 app.post('/api/ratings', requireSupabaseAuth(RATING_ROLES), (req, res) => {
-  const { fromId, toId, type, criteria, comment = null } = req.body;
-  if (!fromId || !toId || !type || !criteria) {
-    res.status(400).json({ error: 'fromId, toId, type and criteria are required.' });
+  const actorId = req.supabaseAuth?.userId;
+  if (!actorId) {
+    res.status(401).json({ error: 'Auth required.' });
+    return;
+  }
+  const { toId, type, criteria, comment = null } = req.body;
+  if (!toId || !type || !criteria) {
+    res.status(400).json({ error: 'toId, type and criteria are required.' });
     return;
   }
 
@@ -2482,7 +2485,7 @@ app.post('/api/ratings', requireSupabaseAuth(RATING_ROLES), (req, res) => {
     INSERT INTO ratings (from_code, to_code, rating_type, criteria_json, comment)
     VALUES (@from_code, @to_code, @rating_type, @criteria_json, @comment)
   `, {
-    from_code: fromId,
+    from_code: actorId,
     to_code: toId,
     rating_type: type,
     criteria_json: JSON.stringify(criteria),
@@ -3102,7 +3105,13 @@ app.delete('/api/defense-candidates/:id', requireSupabaseAuth(DEFENSE_MANAGE_ROL
 });
 
 // Only listen if this file is run directly
-if (import.meta.url === `file://${process.argv[1]}`) {
+const isMain = process.argv[1] && (
+  fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1]) ||
+  fileURLToPath(import.meta.url).toLowerCase() === process.argv[1].toLowerCase() ||
+  import.meta.url === `file://${process.argv[1]}`
+);
+
+if (isMain) {
   app.listen(PORT, () => {
     console.log(`ASTA local API listening on http://127.0.0.1:${PORT}`);
   });

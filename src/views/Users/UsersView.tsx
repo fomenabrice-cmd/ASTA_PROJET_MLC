@@ -208,6 +208,7 @@ export const UsersView: React.FC<{
         hasAccount: Boolean(profile.id),
         accountEmail: profile.email || '',
         lastSeenAt: profile.lastSeenAt,
+        avatarUrl: profile.avatarUrl,
       }));
 
     const trainerUsers: User[] = data.trainers
@@ -260,6 +261,7 @@ export const UsersView: React.FC<{
         generatedPassword: cachedCredentials?.password,
         credentialsGeneratedAt: cachedCredentials?.generatedAt,
         lastSeenAt: linkedProfile?.lastSeenAt,
+        avatarUrl: linkedProfile?.avatarUrl,
         payments: studentEnrollments.flatMap((enrollment) =>
           (enrollment.payments || []).map((payment) => ({
             id: payment.id,
@@ -832,9 +834,7 @@ export const UsersView: React.FC<{
                     >
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-700">
-                            {user.name[0]}
-                          </div>
+                          <UserAvatar name={user.name} avatarUrl={user.avatarUrl} />
                           <div>
                             <p className="font-medium text-slate-900">{user.name}</p>
                             <p className="text-xs text-slate-500">{user.email}</p>
@@ -1171,4 +1171,24 @@ export const UsersView: React.FC<{
 
 function tabClass(active: boolean) {
   return cn('rounded-md px-4 py-1.5 text-sm font-medium transition-all', active ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-slate-900');
+}
+
+function UserAvatar({ name, avatarUrl }: { name: string; avatarUrl?: string }) {
+  const initial = (name || '?').trim().charAt(0).toUpperCase() || '?';
+
+  return (
+    <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-blue-100 font-bold text-blue-700 ring-1 ring-slate-200">
+      {avatarUrl ? (
+        <img
+          src={avatarUrl}
+          alt={name}
+          className="absolute inset-0 z-10 h-full w-full object-cover"
+          onError={(event) => {
+            event.currentTarget.style.display = 'none';
+          }}
+        />
+      ) : null}
+      <span className="text-sm">{initial}</span>
+    </div>
+  );
 }

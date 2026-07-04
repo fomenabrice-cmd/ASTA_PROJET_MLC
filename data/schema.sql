@@ -213,3 +213,10 @@ CREATE INDEX IF NOT EXISTS idx_defense_sessions_status ON defense_sessions(statu
 CREATE INDEX IF NOT EXISTS idx_defense_days_session_id ON defense_days(session_id);
 CREATE INDEX IF NOT EXISTS idx_defense_candidates_day_id ON defense_candidates(defense_day_id);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_defense_candidates_unique_user_session ON defense_candidates(session_id, user_id);
+
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key TEXT PRIMARY KEY,
+  count INTEGER NOT NULL,
+  reset_at INTEGER NOT NULL
+);
+

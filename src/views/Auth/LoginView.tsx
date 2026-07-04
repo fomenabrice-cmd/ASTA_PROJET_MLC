@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/src/components/ui/Button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/src/components/ui/Card';
-import { ArrowRight, Building2, Lock, User, Eye, EyeOff, ShieldCheck, Database, CheckCircle2, AlertCircle } from 'lucide-react';
+import { ArrowRight, Lock, User, Eye, EyeOff, ShieldCheck, Database, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { User as UserType } from './types';
 import { loginWithPassword } from '@/src/services/authService';
-import { supabase } from '@/src/lib/supabase';
+import { testSupabaseConnection, type SupabaseConnectionTestResult } from '@/src/lib/supabase';
 import { ConnectivityBadge } from '@/src/components/ui/ConnectivityBadge';
 import { LanguageSwitcher } from '@/src/components/ui/LanguageSwitcher';
 
@@ -22,6 +22,8 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, onPublicRegistrat
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isCheckingConnection, setIsCheckingConnection] = useState(false);
+  const [connectionCheck, setConnectionCheck] = useState<SupabaseConnectionTestResult | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,6 +36,26 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, onPublicRegistrat
       setError(err instanceof Error ? err.message : 'Identifiants incorrects. Veuillez reessayer.');
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleTestConnection = async () => {
+    setError('');
+    setConnectionCheck(null);
+    setIsCheckingConnection(true);
+
+    try {
+      const result = await testSupabaseConnection();
+      setConnectionCheck(result);
+    } catch (err) {
+      setConnectionCheck({
+        ok: false,
+        message: 'Test de connexion impossible.',
+        details: err instanceof Error ? err.message : 'Une erreur inconnue est survenue.',
+        checkedAt: new Date().toISOString(),
+      });
+    } finally {
+      setIsCheckingConnection(false);
     }
   };
 
@@ -114,6 +136,24 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, onPublicRegistrat
                 </motion.div>
               ) : null}
 
+              {connectionCheck ? (
+                <motion.div
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  className={`flex items-start gap-3 rounded-xl border p-4 text-xs font-bold ${
+                    connectionCheck.ok
+                      ? 'border-emerald-100 bg-emerald-50 text-emerald-700'
+                      : 'border-amber-100 bg-amber-50 text-amber-700'
+                  }`}
+                >
+                  {connectionCheck.ok ? <CheckCircle2 className="mt-0.5 shrink-0" size={18} /> : <AlertCircle className="mt-0.5 shrink-0" size={18} />}
+                  <div className="space-y-1">
+                    <p>{connectionCheck.message}</p>
+                    {connectionCheck.details ? <p className="font-semibold opacity-80">{connectionCheck.details}</p> : null}
+                  </div>
+                </motion.div>
+              ) : null}
+
               <div className="space-y-3">
                 <label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400">
                   <User size={14} />
@@ -155,6 +195,16 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin, onPublicRegistrat
             </CardContent>
 
             <CardFooter className="flex flex-col gap-4 p-8 pt-0">
+              <button
+                type="button"
+                onClick={handleTestConnection}
+                disabled={isCheckingConnection || isSubmitting}
+                className="flex w-full items-center justify-center gap-2 rounded-2xl border border-blue-200 bg-white px-5 py-4 text-xs font-black uppercase tracking-widest text-blue-700 shadow-sm transition-all hover:bg-blue-50 disabled:pointer-events-none disabled:opacity-60"
+              >
+                {isCheckingConnection ? <Loader2 className="animate-spin" size={18} /> : <Database size={18} />}
+                {isCheckingConnection ? 'TEST EN COURS...' : 'TESTE DE CONNEXION'}
+              </button>
+
               <Button
                 type="submit"
                 disabled={isSubmitting}

@@ -39,6 +39,8 @@ import type {
   ScheduledCourseRecord,
 } from '@/src/types/asta';
 
+let presenceUpdateDisabled = false;
+
 function text(value: string | null | undefined) {
   return value || '';
 }
@@ -819,24 +821,7 @@ export async function fetchPreRegistrations() {
 }
 
 export async function createPreRegistration(input: Partial<PreRegistrationRecord> & { fullName: string; phone: string }) {
-  // PRIORITÉ : Sync to Google Sheet first (Fire and forget but started early)
-  const gsheetUrl = import.meta.env.VITE_GOOGLE_SHEET_WEBAPP_URL;
-  if (gsheetUrl) {
-    fetch(gsheetUrl, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        fullName: input.fullName,
-        email: input.email,
-        phone: input.phone,
-        city: input.city,
-        neighborhood: input.neighborhood,
-        pack: input.selectedTrainingId, // On utilise l'ID car on n'a pas encore le titre via Supabase
-        source: 'internal_admin_priority',
-      }),
-    }).catch((err) => console.error('[GSheet Sync Error]', err));
-  }
+  // Google Sheets sync removed (integration disabled)
 
   const data = await runQuery(
     supabase
@@ -1151,20 +1136,37 @@ export async function fetchProfiles() {
     supabase.from('profiles').select('*').order('created_at', { ascending: false }),
     'Impossible de charger les profils utilisateurs.'
   );
-  return ((data as any[]) || []).map(mapProfile);
+  const profiles = ((data as any[]) || []).map(mapProfile);
+  return Promise.all(
+    profiles.map(async (profile) => ({
+      ...profile,
+      avatarUrl: await getAvatarUrl(profile.avatarPath),
+    }))
+  );
 }
 
 export async function updateUserPresence() {
+  if (presenceUpdateDisabled) return;
+
   const {
     data: { session },
     error,
   } = await supabase.auth.getSession();
   if (error || !session?.user?.id) return;
 
-  await supabase
+  const { error: presenceError } = await supabase
     .from('profiles')
     .update({ last_seen_at: new Date().toISOString() })
     .eq('id', session.user.id);
+
+  if (presenceError) {
+    const signature = `${presenceError.code || ''} ${presenceError.message || ''}`.toLowerCase();
+    if (signature.includes('last_seen_at') || signature.includes('column')) {
+      presenceUpdateDisabled = true;
+      return;
+    }
+    throw new Error(formatSupabaseError(presenceError, 'Impossible de mettre a jour la presence utilisateur.'));
+  }
 }
 
 async function getAuthUserId() {
